@@ -1,0 +1,89 @@
+# IDE和编辑器
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.settings/
+.project
+.classpath
+.analyze
+
+# Claude Code配置
+.claude/
+
+/todos
+
+CLAUDE.md
+
+# Kiro配置
+.kiro/
+
+# Codex配置
+.codex/
+
+AGENTS.md
+
+# Serena配置
+.serena/
+
+# k6压测
+.k6/
+
+# 本地文档
+.doc/
+
+# rpc-api单独部署pom
+terminal-rpc-api/.flattened-pom.xml
+
+# Maven构建
+target/
+dependency-reduced-pom.xml
+.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.properties
+
+# Java编译文件
+*.class
+*.jar
+!third-party/maven-repo/**/*.jar
+*.war
+*.ear
+*.nar
+
+# 日志文件
+*.log
+logs/
+
+# 临时文件
+*.tmp
+*.swp
+*.swo
+*~
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# 测试报告
+surefire-reports/
+failsafe-reports/
+
+# Node.js (如果有前端组件)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Spring Boot DevTools
+.spring-boot-devtools.properties
+
+# 本地环境变量
+.env
+.env.local
+/terminal-api/pom.xml.versionsBackup
+/terminal-application/pom.xml.versionsBackup
+/terminal-boot/pom.xml.versionsBackup
+/terminal-commons/pom.xml.versionsBackup
+/terminal-infrastructure/pom.xml.versionsBackup
+/terminal-rpc-api/pom.xml.versionsBackup
+/pom.xml.versionsBackup

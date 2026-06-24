@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: terminal-service
+
+terminal:
+  metrics:
+    enabled: false

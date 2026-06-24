@@ -1,0 +1,181 @@
+server:
+  port: 8088
+
+spring:
+  application:
+    name: terminal-service
+  cloud:
+    nacos:
+      discovery:
+        enabled: false
+      config:
+        import-check:
+          enabled: false
+
+  datasource:
+    username: ${TERMINAL_DB_USERNAME:terminal}
+    password: ${TERMINAL_DB_PASSWORD:terminal}
+    url: ${TERMINAL_DB_URL:jdbc:mysql://127.0.0.1:3306/terminal?zeroDateTimeBehavior=convertToNull&characterEncoding=utf-8&allowPublicKeyRetrieval=true}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      connection-timeout: 10000
+      idle-timeout: 180000
+      max-lifetime: 600000
+
+  data:
+    redis:
+      host: ${TERMINAL_REDIS_HOST:127.0.0.1}
+      port: ${TERMINAL_REDIS_PORT:6379}
+      database: ${TERMINAL_REDIS_DATABASE:0}
+      password: ${TERMINAL_REDIS_PASSWORD:}
+      lettuce:
+        pool:
+          max-active: 10
+          max-idle: 10
+          min-idle: 1
+          max-wait: 1000ms
+
+    mongodb:
+      host: ${TERMINAL_MONGO_HOST:127.0.0.1}
+      port: ${TERMINAL_MONGO_PORT:27017}
+      database: ${TERMINAL_MONGO_DATABASE:terminal}
+      username: ${TERMINAL_MONGO_USERNAME:}
+      password: ${TERMINAL_MONGO_PASSWORD:}
+      authentication-database: ${TERMINAL_MONGO_AUTH_DATABASE:admin}
+      auto-index-creation: false
+
+dubbo:
+  application:
+    name: terminal-service
+  registry:
+    address: ${TERMINAL_DUBBO_REGISTRY:N/A}
+    register: false
+    check: false
+  consumer:
+    timeout: 3000
+    retries: 0
+    check: false
+  provider:
+    timeout: 3000
+    retries: 0
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+        exclude: shutdown,restart,env,heapdump,threaddump
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: always
+    info:
+      enabled: true
+    metrics:
+      enabled: true
+    prometheus:
+      enabled: true
+  tracing:
+    enabled: false
+
+logging:
+  level:
+    root: INFO
+    com.colorlight.terminal: INFO
+    org.springframework: WARN
+    io.netty: WARN
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+
+terminal:
+  netty:
+    enabled: ${TERMINAL_NETTY_ENABLED:false}
+    server:
+      host: 0.0.0.0
+      port: 8443
+      websocket-path: /websocket
+      boss-threads: 1
+      worker-threads: 0
+      keep-alive: true
+      tcp-no-delay: true
+      so-reuse-addr: true
+    heartbeat:
+      interval: 55
+  websocket:
+    stats:
+      enabled: false
+      interval: 300000
+      initial-delay: 120000
+      detail-enabled: false
+      load-balance-analysis-enabled: false
+      visual-bar-enabled: false
+      load-balance-warning-threshold: 2.0
+    protocol:
+      versions:
+        "1.0": true
+        "1.1": true
+    connection:
+      cleanup-enabled: false
+      cleanup-interval: 600000
+      heartbeat-timeout: 65000
+      emergency-stats-enabled: false
+  command:
+    expire:
+      hours: 24
+      auto-clean-enabled: false
+      clean-interval-minutes: 60
+    cache:
+      ttl-hours: 24
+      max-commands-per-device: 1000
+      deduplication-enabled: true
+  device:
+    offline-check:
+      enabled: false
+      interval: 30000
+      initial-delay: 60000
+      timeout-threshold: 70000
+      statistics-interval: 300000
+    status-update:
+      redis-ttl: 3600
+      reconnect-ttl: 120
+      http-enabled: false
+      websocket-enabled: false
+      async-enabled: false
+      buffer-pool:
+        window-ms: 2000
+        max-size: 10000
+        batch-size: 100
+        emergency-flush-enabled: false
+        emergency-flush-threshold: 0.8
+        statistics-interval: 300000
+      stream-query:
+        enabled: false
+        page-size: 1000
+        max-iterations: 1000
+        timeout-ms: 5000
+    spring-event:
+      enabled: false
+      async: false
+    expiration-listener:
+      enabled: false
+      auto-fresh-enabled: false
+      stream-query-threshold: 2000
+    startup-cleanup:
+      enabled: false
+    task-startup:
+      staggered-enabled: true
+      base-delay-ms: 60000
+      buffer-pool-delay-ms: 15000
+      statistics-delay-ms: 120000
+  storage:
+    minio:
+      endpoint: ${TERMINAL_MINIO_ENDPOINT:http://127.0.0.1:9000}
+      access-key: ${TERMINAL_MINIO_ACCESS_KEY:minioadmin}
+      secret-key: ${TERMINAL_MINIO_SECRET_KEY:minioadmin}
+      bucket: ${TERMINAL_MINIO_BUCKET:device-screenshots}
